@@ -2,7 +2,9 @@
 
 > 本章目標：裝好 Go、跑出第一個程式，並看懂 Go 和 C／C++ 在「專案結構」上最大的不同。
 
-## 為什麼電機系要學 Go？
+## 為什麼資工系要學 Go？
+
+Docker、Kubernetes、Terraform、Prometheus 這些雲端與 DevOps 的核心工具都是用 Go 寫的；後端服務、微服務、命令列工具也大量使用 Go。學過 C／C++ 再學 Go，可以很快看懂這些系統的原始碼，也是進入雲端與後端工程領域的捷徑。
 
 | | C | C++ | Go |
 |---|---|---|---|
@@ -11,9 +13,9 @@
 | 物件導向 | 沒有 | class、繼承、virtual | struct＋方法＋介面，**沒有繼承** |
 | 平行處理 | pthread，很難寫對 | `std::thread` | 語言內建 goroutine 與 channel |
 | 編譯 | 需要 Makefile 管理多檔 | 同左 | `go build` 一個指令搞定 |
-| 典型用途 | 韌體、作業系統 | 遊戲、模擬、高效能運算 | 伺服器、雲端、IoT 閘道器、命令列工具 |
+| 典型用途 | 韌體、作業系統 | 遊戲、模擬、高效能運算 | 後端服務、雲端基礎設施、命令列工具 |
 
-💡 **電機系比喻**：C 像直接焊電晶體，什麼都能做但也什麼都會燒；C++ 像買現成的 IC 模組再自己組；Go 像一塊已經幫你加好保護電路、接好電源的開發板，能做的事少一點，但很難把它燒掉。
+💡 **比喻**：C 像手動排檔車，什麼都能控制但也很容易熄火；C++ 像加了一大堆進階功能的手排車；Go 像自排車，能調的東西少一點，但大多數人上路就能開得又快又穩。
 
 ## 安裝與執行
 
@@ -33,7 +35,7 @@ go test ./ch00-hello/...                # 執行測試
 ```c
 #include <stdio.h>
 int main(void) {
-    printf("Hello, 電機系!\n");
+    printf("Hello, 資工系!\n");
     return 0;
 }
 ```
@@ -43,7 +45,7 @@ int main(void) {
 #include <iostream>
 using namespace std;
 int main() {
-    cout << "Hello, 電機系!" << endl;
+    cout << "Hello, 資工系!" << endl;
     return 0;
 }
 ```
@@ -55,7 +57,7 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Hello, 電機系!")
+	fmt.Println("Hello, 資工系!")
 }
 ```
 

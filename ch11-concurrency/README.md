@@ -42,7 +42,7 @@ for v := range ch { ... }     // 一直收到 channel 被 close 為止
 close(ch)                     // 送方用完要關閉
 ```
 
-💡 **電機系比喻**：goroutine 像多個同時運作的 ADC 通道，channel 像通道之間的 FIFO。每個通道只管把取樣值丟進 FIFO，後端的處理器從 FIFO 拿資料，彼此不必知道對方的內部狀態。
+💡 **比喻**：goroutine 像多個同時運作的 ADC 通道，channel 像通道之間的 FIFO。每個通道只管把取樣值丟進 FIFO，後端的處理器從 FIFO 拿資料，彼此不必知道對方的內部狀態。
 
 ## WaitGroup：等所有 goroutine 做完
 

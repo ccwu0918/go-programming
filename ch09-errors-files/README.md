@@ -71,7 +71,7 @@ var buf bytes.Buffer
 WriteLog(&buf, recs)                // 寫進記憶體，測試時用這個
 ```
 
-💡 **電機系比喻**：`io.Writer` 就像示波器的 BNC 接頭。不管另一端接的是探棒、訊號產生器還是待測板，只要是 BNC 規格就能接。
+💡 **比喻**：`io.Writer` 就像示波器的 BNC 接頭。不管另一端接的是探棒、訊號產生器還是待測板，只要是 BNC 規格就能接。
 
 範例：[examples/datalogger/main.go](examples/datalogger/main.go) 模擬 10 秒的電壓電流記錄，寫成 CSV 檔，再讀回來計算平均功率。
 

@@ -5,7 +5,7 @@ import "testing"
 func TestGreeting(t *testing.T) {
 	cases := map[string]string{
 		"金門":  "Hello, 金門!",
-		"電機系": "Hello, 電機系!",
+		"資工系": "Hello, 資工系!",
 		"":    "Hello, !",
 	}
 	for in, want := range cases {
