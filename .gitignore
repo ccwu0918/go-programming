@@ -1,0 +1,14 @@
+# 編譯產物
+*.exe
+*.test
+*.out
+/bin/
+
+# 範例輸出
+sweep.csv
+*.log
+
+# 編輯器
+.vscode/
+.idea/
+.DS_Store

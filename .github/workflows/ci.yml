@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: 檢查排版
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+
+      - name: go vet
+        run: |
+          go vet ./...
+          go vet -tags solution ./...
+
+      - name: 參考解答必須通過全部測試
+        run: go test -race -tags solution ./...
+
+      - name: 範例程式都能編譯
+        run: go build ./...
+
+      - name: 筆記本與教材同步
+        run: |
+          python3 tools/gen_notebooks.py
+          git diff --exit-code notebooks/
